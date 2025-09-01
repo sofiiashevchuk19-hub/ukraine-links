@@ -1,0 +1,347 @@
+<html lang="uk" style="--accent: #0057b7;"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Посилання: Україна, захист дітей та прав людини</title>
+  <meta name="description" content="Одна сторінка з добіркою посилань про Україну, захист дітей та прав людини.">
+  <style>
+    :root{
+      --bg: #ffffff;
+      --fg: #0b1020;
+      --muted:#6b7280;
+      --card:#f5f7fb;
+      --border:#e5e7eb;
+      --accent:#0057b7; /* UA blue */
+      --accent-contrast:#ffffff;
+      --shadow: 0 10px 30px rgba(2,6,23,0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root{
+        --bg:#0b1020;
+        --fg:#e5e7eb;
+        --muted:#9aa4b2;
+        --card:#121a2e;
+        --border:#1e293b;
+        --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      }
+    }
+    *{ box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.5;
+    }
+    .page{
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px 40px;
+    }
+    header{
+      display:flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .title{
+      display:flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .emoji{ font-size: 28px; line-height: 1; }
+    h1{
+      font-size: clamp(24px, 2.8vw, 34px);
+      margin:0;
+      letter-spacing: -0.02em;
+    }
+    .desc{
+      margin: 6px 0 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .controls{ display:flex; gap:10px; align-items:center; flex-wrap: wrap; }
+    .search{ flex:1 1 280px; position: relative; }
+    .search input{
+      width: 100%;
+      padding: 12px 42px 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      outline: none;
+      box-shadow: var(--shadow);
+    }
+    .search svg{
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      width: 20px; height: 20px; opacity: 0.6; pointer-events: none;
+    }
+    .btn{
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform .04s ease;
+    }
+    .btn:active{ transform: scale(0.98); }
+    .btn.accent{
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: transparent;
+    }
+    .grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .card{
+      display:block;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform .12s ease, border-color .12s ease;
+      height: 100%;
+    }
+    .card:hover{ transform: translateY(-2px); border-color: color-mix(in oklab, var(--accent) 60%, var(--border)); }
+    .card .top{ display:flex; align-items:center; gap: 10px; margin-bottom: 6px; }
+    .card .icon{
+      width: 36px; height: 36px; border-radius: 10px;
+      display: grid; place-items: center; font-size: 20px;
+      background: color-mix(in oklab, var(--accent) 14%, var(--bg));
+      border: 1px solid color-mix(in oklab, var(--accent) 22%, var(--border));
+    }
+    .card h3{ margin:0; font-size: 1.05rem; letter-spacing: -0.01em; }
+    .card p{ margin: 6px 0 10px 0; color: var(--muted); font-size: 0.95rem; }
+    .tags{ display:flex; flex-wrap: wrap; gap:6px; }
+    .tag{
+      font-size: 12px; padding: 6px 8px; border-radius: 999px;
+      border: 1px solid color-mix(in oklab, var(--accent) 20%, var(--border));
+      background: color-mix(in oklab, var(--accent) 10%, var(--bg));
+      color: color-mix(in oklab, var(--accent) 70%, var(--fg));
+      cursor: pointer;
+      user-select: none;
+    }
+    .meta{
+      display:flex; justify-content: space-between; align-items:center; margin-top: 16px; color: var(--muted); font-size: 0.9rem;
+    }
+    .count{ font-variant-numeric: tabular-nums; }
+    footer{ margin-top: 24px; color: var(--muted); font-size: 0.9rem; }
+    .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  </style>
+</head>
+<body>
+  <script>
+    const CONFIG = {
+      emoji: "🇺🇦",
+      title: "Посилання: Україна, захист дітей та прав людини",
+      description: "Відібрані матеріали: статті, пресрелізи та звіти (PDF). Натисніть картку, щоб відкрити.",
+      accent: "#0057b7",
+      items: [
+        {
+          title: "The Guardian — стаття (03.04.2022)",
+          url: "https://www.theguardian.com/world/2022/apr/03/all-wars-are-like-this-used-as-a-weapon-of-war-in-ukraine",
+          desc: "Матеріал про злочини РФ під час війни проти України.",
+          tags: ["стаття","Україна","правозахист"],
+          icon: "📰"
+        },
+        {
+          title: "LBC — стаття",
+          url: "https://www.lbc.co.uk/world-news/russian-wife-soldier-husband-rape-ukrainian-women-international-wanted-list/",
+          desc: "Публікація міжнародних медіа про воєнні злочини.",
+          tags: ["стаття","Україна","медіа"],
+          icon: "📰"
+        },
+        {
+          title: "OHCHR — оновлення HRMMU (26.03.2022, PDF)",
+          url: "https://www.ohchr.org/sites/default/files/2022-03/HRMMU_Update_2022-03-26_EN.pdf",
+          desc: "Офіційне оновлення Управління ООН з прав людини (PDF).",
+          tags: ["звіт","PDF","ООН"],
+          icon: "📄"
+        },
+        {
+          title: "TEXTY — «Підірване дитинство» (2024)",
+          url: "https://texty.org.ua/d/2024/childhood-disrupted/?utm_source",
+          desc: "Інтерактивний спецпроєкт про наслідки війни для дітей.",
+          tags: ["стаття","діти","Україна"],
+          icon: "🧒"
+        },
+        {
+          title: "UNICEF — пресреліз (Україна)",
+          url: "https://www.unicef.org/ukraine/en/press-releases/unicef-ukraine-and-ukrainian-child-rights-ngo-network-are-concerned-about-protection?utm_source",
+          desc: "Заява щодо захисту дітей та співпраці з НУО.",
+          tags: ["пресреліз","UNICEF","діти"],
+          icon: "🏛️"
+        },
+        {
+          title: "ECPAT — Situational Analysis Ukraine (03/2004, PDF)",
+          url: "https://web.archive.org/web/20071204030606/http://www.ecpat.net/eng/Ecpat_inter/projects/monitoring/Ukraine/Situational_Analysis_Research__Ukraine_March2004.pdf",
+          desc: "Дослідження ECPAT щодо ситуації в Україні (архів, PDF).",
+          tags: ["звіт","ECPAT","PDF"],
+          icon: "📄"
+        },
+        {
+          title: "Рада Європи — запобігання насильству щодо дітей",
+          url: "https://www.coe.int/en/web/kyiv/-/to-prevent-sexual-abuse-children-s-circle-of-trust-must-be-made-safer?utm_source",
+          desc: "Публікація Офісу РЄ в Україні про коло довіри дітей.",
+          tags: ["стаття","РЄ","діти"],
+          icon: "🛡️"
+        }
+      ]
+    };
+  </script>
+
+  <div class="page">
+    <header>
+      <div>
+        <div class="title">
+          <div class="emoji" id="emoji" aria-hidden="true">🇺🇦</div>
+          <h1 id="title">Посилання: Україна, захист дітей та прав людини</h1>
+        </div>
+        <p class="desc" id="desc">Відібрані матеріали: статті, пресрелізи та звіти (PDF). Натисніть картку, щоб відкрити.</p>
+      </div>
+      <div class="controls">
+        <button class="btn" id="themeToggle" aria-label="Перемкнути тему">Змінити тему</button>
+        <a class="btn accent" id="editBtn" href="#" download="">Завантажити сторінку</a>
+      </div>
+    </header>
+
+    <div class="search" role="search">
+      <label class="sr-only" for="q">Пошук посилань</label>
+      <input id="q" type="search" placeholder="Пошук посилань… (назва, опис або #тег)" autocomplete="off">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21l-4.2-4.2M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+    </div>
+
+    <div class="meta">
+      <div class="count"><span id="countNum">7</span> посилань</div>
+      <div id="activeFilter"></div>
+    </div>
+
+    <main class="grid" id="grid" aria-live="polite"><a class="card" href="https://www.theguardian.com/world/2022/apr/03/all-wars-are-like-this-used-as-a-weapon-of-war-in-ukraine" target="_blank" rel="noopener noreferrer nofollow" aria-label="The Guardian — стаття (03.04.2022). Матеріал про злочини РФ під час війни проти України."><div class="top"><div class="icon">📰</div><h3>The Guardian — стаття (03.04.2022)</h3></div><p>Матеріал про злочини РФ під час війни проти України.</p><div class="tags"><span class="tag">#стаття</span><span class="tag">#Україна</span><span class="tag">#правозахист</span></div></a><a class="card" href="https://www.lbc.co.uk/world-news/russian-wife-soldier-husband-rape-ukrainian-women-international-wanted-list/" target="_blank" rel="noopener noreferrer nofollow" aria-label="LBC — стаття. Публікація міжнародних медіа про воєнні злочини."><div class="top"><div class="icon">📰</div><h3>LBC — стаття</h3></div><p>Публікація міжнародних медіа про воєнні злочини.</p><div class="tags"><span class="tag">#стаття</span><span class="tag">#Україна</span><span class="tag">#медіа</span></div></a><a class="card" href="https://www.ohchr.org/sites/default/files/2022-03/HRMMU_Update_2022-03-26_EN.pdf" target="_blank" rel="noopener noreferrer nofollow" aria-label="OHCHR — оновлення HRMMU (26.03.2022, PDF). Офіційне оновлення Управління ООН з прав людини (PDF)."><div class="top"><div class="icon">📄</div><h3>OHCHR — оновлення HRMMU (26.03.2022, PDF)</h3></div><p>Офіційне оновлення Управління ООН з прав людини (PDF).</p><div class="tags"><span class="tag">#звіт</span><span class="tag">#PDF</span><span class="tag">#ООН</span></div></a><a class="card" href="https://texty.org.ua/d/2024/childhood-disrupted/?utm_source" target="_blank" rel="noopener noreferrer nofollow" aria-label="TEXTY — «Підірване дитинство» (2024). Інтерактивний спецпроєкт про наслідки війни для дітей."><div class="top"><div class="icon">🧒</div><h3>TEXTY — «Підірване дитинство» (2024)</h3></div><p>Інтерактивний спецпроєкт про наслідки війни для дітей.</p><div class="tags"><span class="tag">#стаття</span><span class="tag">#діти</span><span class="tag">#Україна</span></div></a><a class="card" href="https://www.unicef.org/ukraine/en/press-releases/unicef-ukraine-and-ukrainian-child-rights-ngo-network-are-concerned-about-protection?utm_source" target="_blank" rel="noopener noreferrer nofollow" aria-label="UNICEF — пресреліз (Україна). Заява щодо захисту дітей та співпраці з НУО."><div class="top"><div class="icon">🏛️</div><h3>UNICEF — пресреліз (Україна)</h3></div><p>Заява щодо захисту дітей та співпраці з НУО.</p><div class="tags"><span class="tag">#пресреліз</span><span class="tag">#UNICEF</span><span class="tag">#діти</span></div></a><a class="card" href="https://web.archive.org/web/20071204030606/http://www.ecpat.net/eng/Ecpat_inter/projects/monitoring/Ukraine/Situational_Analysis_Research__Ukraine_March2004.pdf" target="_blank" rel="noopener noreferrer nofollow" aria-label="ECPAT — Situational Analysis Ukraine (03/2004, PDF). Дослідження ECPAT щодо ситуації в Україні (архів, PDF)."><div class="top"><div class="icon">📄</div><h3>ECPAT — Situational Analysis Ukraine (03/2004, PDF)</h3></div><p>Дослідження ECPAT щодо ситуації в Україні (архів, PDF).</p><div class="tags"><span class="tag">#звіт</span><span class="tag">#ECPAT</span><span class="tag">#PDF</span></div></a><a class="card" href="https://www.coe.int/en/web/kyiv/-/to-prevent-sexual-abuse-children-s-circle-of-trust-must-be-made-safer?utm_source" target="_blank" rel="noopener noreferrer nofollow" aria-label="Рада Європи — запобігання насильству щодо дітей. Публікація Офісу РЄ в Україні про коло довіри дітей."><div class="top"><div class="icon">🛡️</div><h3>Рада Європи — запобігання насильству щодо дітей</h3></div><p>Публікація Офісу РЄ в Україні про коло довіри дітей.</p><div class="tags"><span class="tag">#стаття</span><span class="tag">#РЄ</span><span class="tag">#діти</span></div></a></main>
+
+    <footer>
+      <div>Останнє оновлення: <span id="lastUpdated">9/1/2025, 10:52:14 AM</span></div>
+    </footer>
+  </div>
+
+  <script>
+    function applyConfig() {
+      document.documentElement.style.setProperty('--accent', CONFIG.accent || '#0057b7');
+      document.getElementById('emoji').textContent = CONFIG.emoji || '🔗';
+      document.getElementById('title').textContent = CONFIG.title || 'Мої посилання';
+      document.title = CONFIG.title || 'Мої посилання';
+      document.getElementById('desc').textContent = CONFIG.description || '';
+      document.getElementById('lastUpdated').textContent = new Date(document.lastModified).toLocaleString();
+    }
+
+    const grid = document.getElementById('grid');
+    const countNum = document.getElementById('countNum');
+    const q = document.getElementById('q');
+    const activeFilter = document.getElementById('activeFilter');
+
+    let currentTag = null;
+
+    function render(items) {
+      grid.innerHTML = '';
+      for (const it of items) {
+        const a = document.createElement('a');
+        a.className = 'card';
+        a.href = it.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer nofollow';
+        a.setAttribute('aria-label', `${it.title}. ${it.desc || ''}`);
+
+        const top = document.createElement('div');
+        top.className = 'top';
+
+        const icon = document.createElement('div');
+        icon.className = 'icon';
+        icon.textContent = it.icon || '🔗';
+
+        const h3 = document.createElement('h3');
+        h3.textContent = it.title;
+
+        top.append(icon, h3);
+
+        const p = document.createElement('p');
+        p.textContent = it.desc || '';
+
+        const tagsWrap = document.createElement('div');
+        tagsWrap.className = 'tags';
+        (it.tags || []).forEach(t => {
+          const span = document.createElement('span');
+          span.className = 'tag';
+          span.textContent = '#' + t;
+          span.addEventListener('click', (e) => {
+            e.preventDefault();
+            currentTag = t.toLowerCase();
+            q.value = '#' + currentTag;
+            filter();
+          });
+          tagsWrap.appendChild(span);
+        });
+
+        a.append(top, p, tagsWrap);
+        grid.appendChild(a);
+      }
+      countNum.textContent = items.length;
+      activeFilter.textContent = (currentTag ? 'Фільтр: #' + currentTag : '');
+    }
+
+    function normalize(s){ return (s || '').toString().toLowerCase(); }
+
+    function filter(){
+      const term = normalize(q.value).trim();
+      currentTag = term.startsWith('#') ? term.slice(1) : null;
+      const out = CONFIG.items.filter(it => {
+        const t = normalize(it.title);
+        const d = normalize(it.desc);
+        const tagStr = (it.tags || []).map(x => '#' + x.toLowerCase()).join(' ');
+        if (currentTag) {
+          return tagStr.includes('#' + currentTag);
+        }
+        if (!term) return true;
+        return t.includes(term) || d.includes(term) || tagStr.includes(term);
+      });
+      render(out);
+    }
+
+    q.addEventListener('input', filter);
+
+    const themeToggle = document.getElementById('themeToggle');
+    const userTheme = localStorage.getItem('theme');
+    if (userTheme === 'light' || userTheme === 'dark') {
+      document.documentElement.dataset.theme = userTheme;
+      if (userTheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'dark light');
+      }
+    }
+    themeToggle.addEventListener('click', () => {
+      const cur = document.documentElement.dataset.theme;
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem('theme', next);
+    });
+
+    const editBtn = document.getElementById('editBtn');
+    editBtn.addEventListener('click', () => {
+      const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      editBtn.href = url;
+      editBtn.download = 'ukraine-links.html';
+    });
+
+    applyConfig();
+    render(CONFIG.items);
+  </script>
+
+
+</body></html>
